@@ -93,7 +93,6 @@
             this.ShowIcon        = false;
             this.ShowInTaskbar   = false;
             this.StartPosition   = System.Windows.Forms.FormStartPosition.Manual;
-            this.TopMost         = true;
             ((System.ComponentModel.ISupportInitialize) (this.pbxLogo)).EndInit();
             this.tableLayoutPanel.ResumeLayout(false);
             this.tableLayoutPanel.PerformLayout();

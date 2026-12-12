@@ -98,6 +98,7 @@ public sealed partial class SettingsForm : Form
     private ToolTip _muteTargetTooltip;
     private bool _suppressMuteTargetSelection;
     private CheckBox _limitMuteBannersCheckBox;
+    private CheckBox _exclusiveFullscreenBannerCheckBox;
 
     private const int RECT_PEN_WIDTH = 4;
     private const int OFFSET_W = 15;
@@ -741,6 +742,20 @@ public sealed partial class SettingsForm : Form
         new ToolTip().SetToolTip(_limitMuteBannersCheckBox, GetBannerString("mute.banner.targetOnly.tooltip"));
         bannerOptionsGroupBox.Controls.Add(_limitMuteBannersCheckBox);
 
+        _exclusiveFullscreenBannerCheckBox = new CheckBox
+        {
+            Name = "exclusiveFullscreenBannerCheckBox",
+            Text = GetBannerString("banner.exclusiveFullscreen"),
+            Location = new Point(singleNotificationCheckbox.Left, muteBannerRowTop + rowPitch),
+            AutoSize = true,
+            UseVisualStyleBackColor = true,
+            TabIndex = bannerOptionsGroupBox.Controls.Count
+        };
+        _exclusiveFullscreenBannerCheckBox.DataBindings.Add(nameof(CheckBox.Checked), _notificationSettings,
+            nameof(INotificationSettings.ShowBannerInExclusiveFullscreen), false, DataSourceUpdateMode.OnPropertyChanged);
+        new ToolTip().SetToolTip(_exclusiveFullscreenBannerCheckBox, GetBannerString("banner.exclusiveFullscreen.tooltip"));
+        bannerOptionsGroupBox.Controls.Add(_exclusiveFullscreenBannerCheckBox);
+
         // Grow the containers, and with them the tab page and the form, by exactly the extra rows.
         // closeButton is anchored Bottom|Right, so it follows ClientSize on its own; nudging its
         // Top as well would push it past the bottom edge of the client area.
@@ -748,7 +763,7 @@ public sealed partial class SettingsForm : Form
         // microphoneMuteGroupBox is the tallest child the designer placed in this group box, and
         // unlike positionGroupBox it is not resized here, so it stays a stable reference.
         bannerOptionsGroupBox.Height = HeightForRow(
-            originalOptionsHeight, microphoneMuteGroupBox.Bottom, _limitMuteBannersCheckBox.Bottom);
+            originalOptionsHeight, microphoneMuteGroupBox.Bottom, _exclusiveFullscreenBannerCheckBox.Bottom);
         positionGroupBox.Height = HeightForRow(
             positionGroupBox.Height, positionContentBottom, monitorRowTop + rowHeight);
 
@@ -1123,6 +1138,7 @@ public sealed partial class SettingsForm : Form
         toggleMuteLabel.Text = SettingsStrings.mute_toggle_label;
         _muteTargetLabel.Text = GetBannerString("mute.target");
         _limitMuteBannersCheckBox.Text = GetBannerString("mute.banner.targetOnly");
+        _exclusiveFullscreenBannerCheckBox.Text = GetBannerString("banner.exclusiveFullscreen");
         muteHotKeyCheckBox.Text = SettingsStrings.hotkeyEnabled;
 
         addProfileButton.Image = Resources.profile_menu_add;

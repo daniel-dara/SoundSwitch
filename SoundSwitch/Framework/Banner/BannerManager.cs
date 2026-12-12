@@ -44,7 +44,11 @@ public class BannerManager(INotificationSettings notificationSettings)
         TelemetryService.TrackNotificationBanner("shown");
         TelemetryService.AddBreadcrumb("notification", "Banner shown");
 
-        if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17763) && ExclusiveFullscreenDetector.IsForegroundInExclusiveFullscreen())
+        // The user can opt out of the toast fallback: Windows usually suppresses toasts while a
+        // fullscreen game runs, so for them the fallback means no notification at all.
+        if (!notificationSettings.ShowBannerInExclusiveFullscreen &&
+            OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17763) &&
+            ExclusiveFullscreenDetector.IsForegroundInExclusiveFullscreen())
         {
             Log.Debug("Foreground window is in exclusive fullscreen — routing to Toast notification");
             ToastNotificationRenderer.Show(data);

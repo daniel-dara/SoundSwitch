@@ -126,6 +126,20 @@ public class NotificationSettingsService : INotificationSettings
         set => MaxNumberNotification = value ? 1 : 5;
     }
 
+    /// <summary>
+    /// Show the banner over exclusive fullscreen apps instead of falling back to a Windows toast
+    /// </summary>
+    public bool ShowBannerInExclusiveFullscreen
+    {
+        get => AppConfigs.Configuration.ShowBannerInExclusiveFullscreen;
+        set
+        {
+            if (AppConfigs.Configuration.ShowBannerInExclusiveFullscreen == value) return;
+            AppConfigs.Configuration.ShowBannerInExclusiveFullscreen = value;
+            AppConfigs.Configuration.Save();
+        }
+    }
+
     public CachedSound CustomNotificationSound
     {
         get

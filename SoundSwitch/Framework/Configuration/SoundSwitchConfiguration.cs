@@ -133,6 +133,14 @@ public class SoundSwitchConfiguration : ISoundSwitchConfiguration
     public bool LimitMuteBannersToTarget { get; set; } = true;
 
     /// <summary>
+    ///     Show the banner even when the foreground app is detected as exclusive fullscreen,
+    ///     instead of falling back to a Windows toast (which Windows usually suppresses while
+    ///     a game is running). Off by default: in a few exclusive fullscreen games the banner
+    ///     can make the game lose focus and minimize.
+    /// </summary>
+    public bool ShowBannerInExclusiveFullscreen { get; set; }
+
+    /// <summary>
     ///     The mute action applies to every active capture endpoint instead of the configured
     ///     target or the Windows default input. The stored <see cref="MuteRecordingDevice" /> is
     ///     kept dormant while this is set, so switching back restores the single-device selection.

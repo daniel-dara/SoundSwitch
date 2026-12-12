@@ -126,13 +126,19 @@ public partial class BannerForm : Form
     /// <summary>
     /// Get the Screen object
     /// </summary>
-    internal Screen GetScreen()
+    internal Screen GetScreen() => ResolveScreen(_notificationSettings);
+
+    /// <summary>
+    /// The screen a banner is placed against: the pinned display, else the primary screen when
+    /// "always use primary screen" is set, else the screen under the cursor.
+    /// </summary>
+    internal static Screen ResolveScreen(INotificationSettings notificationSettings)
     {
         foreach (var screen in Screen.AllScreens)
-            if (IsPinnedDevice(screen.DeviceName, _notificationSettings.BannerMonitorDeviceName))
+            if (IsPinnedDevice(screen.DeviceName, notificationSettings.BannerMonitorDeviceName))
                 return screen;
 
-        return (_notificationSettings.NotifyUsingPrimaryScreen ? Screen.PrimaryScreen : Screen.FromPoint(Cursor.Position))!;
+        return (notificationSettings.NotifyUsingPrimaryScreen ? Screen.PrimaryScreen : Screen.FromPoint(Cursor.Position))!;
     }
 
     /// <summary>

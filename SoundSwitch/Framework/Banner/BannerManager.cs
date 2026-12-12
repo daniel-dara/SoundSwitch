@@ -16,8 +16,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
+using System.Windows.Forms;
+
 using Serilog;
 
+using SoundSwitch.Framework.Banner.BannerPosition.Position;
 using SoundSwitch.Framework.Telemetry;
 using SoundSwitch.Framework.Toast;
 using SoundSwitch.Model;
@@ -44,13 +47,8 @@ public class BannerManager(INotificationSettings notificationSettings)
         TelemetryService.TrackNotificationBanner("shown");
         TelemetryService.AddBreadcrumb("notification", "Banner shown");
 
-        // The user can opt out of the toast fallback: Windows usually suppresses toasts while a
-        // fullscreen game runs, so for them the fallback means no notification at all.
-        if (!notificationSettings.ShowBannerInExclusiveFullscreen &&
-            OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17763) &&
-            ExclusiveFullscreenDetector.IsForegroundInExclusiveFullscreen())
+        if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17763) && ShouldRouteToToast(data))
         {
-            Log.Debug("Foreground window is in exclusive fullscreen — routing to Toast notification");
             ToastNotificationRenderer.Show(data);
             return;
         }
@@ -77,6 +75,57 @@ public class BannerManager(INotificationSettings notificationSettings)
 
             _singleBanner.SetData(data);
         }, null);
+    }
+
+    /// <summary>
+    /// A banner over an exclusive fullscreen game can make the game minimize, so while one runs the
+    /// notification goes to a Windows toast instead. Unless the user wants that for any monitor, the
+    /// banner is kept when the game is on a different monitor than the banner.
+    /// </summary>
+    private bool ShouldRouteToToast(BannerData data)
+    {
+        var gameScreen = ExclusiveFullscreenDetector.GetExclusiveFullscreenScreen();
+        if (gameScreen == null)
+            return false;
+
+        var anyMonitor = notificationSettings.UseWindowsNotificationWhenAnyMonitorFullscreen;
+        var bannerScreen = anyMonitor ? null : GetBannerScreen(data);
+        var useToast = ShouldUseToast(true, anyMonitor, gameScreen.DeviceName, bannerScreen?.DeviceName);
+
+        Log.Debug("Exclusive fullscreen game on {GameScreen}, banner screen {BannerScreen}, any-monitor={AnyMonitor}: {Route}",
+            gameScreen.DeviceName, bannerScreen?.DeviceName, anyMonitor, useToast ? "Toast notification" : "banner");
+        return useToast;
+    }
+
+    /// <summary>
+    /// Whether a notification should be a Windows toast instead of a banner.
+    /// </summary>
+    /// <param name="fullscreenGameRunning">An exclusive fullscreen game is in the foreground</param>
+    /// <param name="anyMonitor">Use the toast whatever monitor the game is on</param>
+    /// <param name="gameScreen">Device name of the game's monitor</param>
+    /// <param name="bannerScreen">Device name of the monitor the banner would appear on</param>
+    internal static bool ShouldUseToast(bool fullscreenGameRunning, bool anyMonitor, string gameScreen, string bannerScreen)
+    {
+        if (!fullscreenGameRunning)
+            return false;
+
+        if (anyMonitor || string.IsNullOrEmpty(gameScreen) || string.IsNullOrEmpty(bannerScreen))
+            return true;
+
+        return string.Equals(gameScreen, bannerScreen, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// The monitor the banner for <paramref name="data"/> would appear on.
+    /// </summary>
+    private Screen GetBannerScreen(BannerData data)
+    {
+        var screen = BannerForm.ResolveScreen(notificationSettings);
+        var position = data.Position ?? notificationSettings.BannerPositionImpl;
+        if (position is PositionCustom && notificationSettings.HasCustomBannerPosition)
+            return PositionCustom.TargetScreen(screen, notificationSettings.CustomBannerPosition, notificationSettings);
+
+        return screen;
     }
 
     internal void RemoveMicrophoneNotifications(string microphoneId)

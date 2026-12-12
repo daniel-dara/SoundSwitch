@@ -89,9 +89,10 @@ public interface INotificationSettings
     bool IsSingleNotification { get; set; }
 
     /// <summary>
-    /// Show the banner over exclusive fullscreen apps instead of falling back to a Windows toast
+    /// Use a Windows notification while an exclusive fullscreen game runs on any monitor, instead
+    /// of only when the game is on the banner's monitor
     /// </summary>
-    bool ShowBannerInExclusiveFullscreen { get; set; }
+    bool UseWindowsNotificationWhenAnyMonitorFullscreen { get; set; }
 
     /// <summary>
     /// Always show banner on primary screen instead of active screen

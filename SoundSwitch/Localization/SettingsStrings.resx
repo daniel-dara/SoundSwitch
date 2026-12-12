@@ -669,11 +669,11 @@ Restore the state of the system when the application is closed.</value>
   <data name="mute.banner.targetOnly.tooltip" xml:space="preserve">
     <value>When off, mute changes on any microphone can show a banner.</value>
   </data>
-  <data name="banner.exclusiveFullscreen" xml:space="preserve">
-    <value>Show banner over exclusive fullscreen games</value>
+  <data name="banner.fullscreenAnyMonitor" xml:space="preserve">
+    <value>Use Windows notifications when any monitor has a fullscreen game</value>
   </data>
-  <data name="banner.exclusiveFullscreen.tooltip" xml:space="preserve">
-    <value>By default, exclusive fullscreen games get a Windows notification instead of the banner, and Windows often hides it during games. Turn this on to always show the banner. In a few games the banner can make the game minimize.</value>
+  <data name="banner.fullscreenAnyMonitor.tooltip" xml:space="preserve">
+    <value>When off, SoundSwitch still shows the banner if the fullscreen game is on a different monitor than the banner, and only uses a Windows notification when the banner would cover the game.</value>
   </data>
   <data name="microphoneMuted" xml:space="preserve">
     <value>Microphone muted</value>

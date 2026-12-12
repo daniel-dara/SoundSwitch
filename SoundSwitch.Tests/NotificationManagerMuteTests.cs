@@ -47,7 +47,7 @@ public class NotificationManagerMuteTests
         public MicrophoneMute MicrophoneUnmuteBanner { get; set; }
         public int MaxNumberNotification { get; set; }
         public bool IsSingleNotification { get; set; }
-        public bool ShowBannerInExclusiveFullscreen { get; set; }
+        public bool UseWindowsNotificationWhenAnyMonitorFullscreen { get; set; } = true;
         public bool NotifyUsingPrimaryScreen { get; set; }
         public string BannerMonitorDeviceName { get; set; }
         public Color BannerBackgroundColor { get; set; }

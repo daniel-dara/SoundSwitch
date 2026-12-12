@@ -115,12 +115,12 @@ public interface ISoundSwitchConfiguration : IConfiguration
     bool LimitMuteBannersToTarget { get; set; }
 
     /// <summary>
-    ///     Show the banner even when the foreground app is detected as exclusive fullscreen,
-    ///     instead of falling back to a Windows toast (which Windows usually suppresses while
-    ///     a game is running). Off by default: in a few exclusive fullscreen games the banner
-    ///     can make the game lose focus and minimize.
+    ///     While an exclusive fullscreen game runs on any monitor, use a Windows notification
+    ///     instead of the banner. When off, the banner is still shown if the game is on a
+    ///     different monitor than the banner, and a Windows notification is used only when the
+    ///     banner would cover the game. On by default, which keeps the pre-existing behavior.
     /// </summary>
-    bool ShowBannerInExclusiveFullscreen { get; set; }
+    bool UseWindowsNotificationWhenAnyMonitorFullscreen { get; set; }
 
     /// <summary>
     /// The mute action applies to every active capture endpoint instead of the configured

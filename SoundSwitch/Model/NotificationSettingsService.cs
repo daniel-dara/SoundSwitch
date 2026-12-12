@@ -127,15 +127,16 @@ public class NotificationSettingsService : INotificationSettings
     }
 
     /// <summary>
-    /// Show the banner over exclusive fullscreen apps instead of falling back to a Windows toast
+    /// Use a Windows notification while an exclusive fullscreen game runs on any monitor, instead
+    /// of only when the game is on the banner's monitor
     /// </summary>
-    public bool ShowBannerInExclusiveFullscreen
+    public bool UseWindowsNotificationWhenAnyMonitorFullscreen
     {
-        get => AppConfigs.Configuration.ShowBannerInExclusiveFullscreen;
+        get => AppConfigs.Configuration.UseWindowsNotificationWhenAnyMonitorFullscreen;
         set
         {
-            if (AppConfigs.Configuration.ShowBannerInExclusiveFullscreen == value) return;
-            AppConfigs.Configuration.ShowBannerInExclusiveFullscreen = value;
+            if (AppConfigs.Configuration.UseWindowsNotificationWhenAnyMonitorFullscreen == value) return;
+            AppConfigs.Configuration.UseWindowsNotificationWhenAnyMonitorFullscreen = value;
             AppConfigs.Configuration.Save();
         }
     }

@@ -79,9 +79,15 @@ internal class PositionCustom(INotificationSettings notificationSettings) : APos
     /// no connected display, which keeps a stale position off any other monitor.
     /// </remarks>
     private static Rectangle TargetBounds(Screen screen, Point savedPosition, INotificationSettings notificationSettings) =>
+        TargetScreen(screen, savedPosition, notificationSettings).Bounds;
+
+    /// <summary>
+    /// The display a banner with a saved custom position ends up on. See <see cref="TargetBounds"/>.
+    /// </summary>
+    internal static Screen TargetScreen(Screen screen, Point savedPosition, INotificationSettings notificationSettings) =>
         IsScreenExplicitlySelected(notificationSettings)
-            ? screen.Bounds
-            : Screen.FromPoint(savedPosition).Bounds;
+            ? screen
+            : Screen.FromPoint(savedPosition);
 
     private static bool IsScreenExplicitlySelected(INotificationSettings notificationSettings) =>
         !string.IsNullOrEmpty(notificationSettings.BannerMonitorDeviceName) ||

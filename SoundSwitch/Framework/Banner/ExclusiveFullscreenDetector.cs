@@ -227,6 +227,20 @@ internal static class ExclusiveFullscreenDetector
     }
 
     /// <summary>
+    /// Returns the screen of the foreground window when it appears to be in
+    /// exclusive fullscreen, otherwise <c>null</c>. The foreground window is the
+    /// game: an exclusive fullscreen game that loses the foreground minimizes.
+    /// </summary>
+    public static Screen GetExclusiveFullscreenScreen()
+    {
+        if (!IsForegroundInExclusiveFullscreen())
+            return null;
+
+        var hWnd = GetForegroundWindow();
+        return hWnd == IntPtr.Zero ? null : Screen.FromHandle(hWnd);
+    }
+
+    /// <summary>
     /// Queries Windows notification state to determine if a D3D application
     /// is running in exclusive fullscreen mode.
     /// </summary>

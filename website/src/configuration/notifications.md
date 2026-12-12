@@ -45,7 +45,14 @@ SoundSwitch detects true exclusive fullscreen using a layered approach:
 
 **Borderless fullscreen** games (including modern titles like Counter-Strike 2 that use the DXGI flip model) are handled normally with banner notifications. Banners are designed to never steal focus — they use non-activating window styles that do not trigger focus-loss events in the game.
 
-Windows often hides toast notifications while a fullscreen game is running, so in practice an exclusive fullscreen game may show no notification at all. To get the banner anyway, check **Show banner over exclusive fullscreen games** in the banner options. It is off by default because in a few exclusive fullscreen games (reported with some Unreal Engine 4 titles and Counter-Strike 2) a banner can make the game lose focus and minimize.
+Some exclusive fullscreen games (for example Rocket League) minimize whenever any window is drawn over them, so a banner on top of the game is never safe. A banner on a *different* monitor is fine, though. The **Use Windows notifications when any monitor has a fullscreen game** option in the banner options controls this:
+
+- **Checked** (default): while an exclusive fullscreen game runs, every notification is a Windows Toast, whatever monitor the game is on.
+- **Unchecked**: the banner is still shown when the game is on a different monitor than the banner. A Windows Toast is used only when the banner would cover the game. To keep banners during games, pin the banner to a monitor you don't game on (in "follow the cursor" mode the banner would land on the game's monitor).
+
+Windows hides toast notifications while a fullscreen game runs unless Do Not Disturb lets them through. To see SoundSwitch's toasts in-game, add SoundSwitch under **Settings → System → Notifications → Set priority notifications → Add apps**.
+
+Each new SoundSwitch toast replaces the previous one immediately instead of waiting its turn, so switching devices quickly always shows the device you ended on. Microphone mute toasts are kept separately for each microphone.
 
 When using banner notifications, you can customize their appearance and behavior:
 

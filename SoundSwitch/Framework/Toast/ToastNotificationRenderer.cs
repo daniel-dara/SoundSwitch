@@ -45,6 +45,14 @@ internal static class ToastNotificationRenderer
     // may use a generic icon.
     private const string AppId = "aaflalo.SoundSwitch.Application";
 
+    // Every toast SoundSwitch shows carries this group plus a tag naming what it is about.
+    // A new toast with the same tag and group replaces the previous one immediately, with a
+    // fresh on-screen time, instead of queuing behind it: rapid device switches would
+    // otherwise play back one stale toast after another for several seconds each.
+    private const string ToastGroup = "SoundSwitch";
+    private const string DeviceChangeTag = "device-change";
+    private const string MicrophoneTagPrefix = "microphone-";
+
     /// <summary>
     /// Ensures that SoundSwitch is registered as a toast notifier AppId in the registry.
     /// This is a fallback/helper for development or portable scenarios so that standard
@@ -94,6 +102,9 @@ internal static class ToastNotificationRenderer
             // For normal TTLs, show the pop-up banner.
             toast.SuppressPopup = data.Ttl < TimeSpan.FromSeconds(1);
 
+            toast.Group = ToastGroup;
+            toast.Tag = GetTag(data);
+
             ToastNotificationManager
                 .CreateToastNotifier(AppId)
                 .Show(toast);
@@ -105,6 +116,24 @@ internal static class ToastNotificationRenderer
             Log.Warning(ex, "ToastNotificationRenderer failed to show notification for '{Title}'", data.Title);
             return false;
         }
+    }
+
+    /// <summary>
+    /// The replacement tag for a toast. Microphone mute toasts get one tag per microphone, so
+    /// muting a microphone never removes a device-change toast or another microphone's toast;
+    /// every other toast shares one tag, so only the latest switch is on screen.
+    /// </summary>
+    /// <remarks>
+    /// Tags are limited to 64 characters, so the microphone id is hashed rather than embedded.
+    /// </remarks>
+    internal static string GetTag(BannerData data)
+    {
+        if (string.IsNullOrEmpty(data.MicrophoneId))
+            return DeviceChangeTag;
+
+        var hash = System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes(data.MicrophoneId.ToUpperInvariant()));
+        return MicrophoneTagPrefix + Convert.ToHexString(hash, 0, 8);
     }
 
     // -------------------------------------------------------------------------

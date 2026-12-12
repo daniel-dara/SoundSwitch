@@ -69,6 +69,8 @@ internal class NotificationWindows : INotification
     public void NotifyMicrophoneMuteChanged(string deviceId, string microphoneName, bool newMuteState)
     {
         var data = NotificationContentBuilder.BuildMicrophoneMuteChanged(microphoneName, newMuteState);
+        // Identifies the microphone so its toast replaces only that microphone's previous toast.
+        data.MicrophoneId = deviceId;
         ShowToastOrBalloon(data);
     }
 

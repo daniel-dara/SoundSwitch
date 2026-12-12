@@ -45,6 +45,8 @@ SoundSwitch detects true exclusive fullscreen using a layered approach:
 
 **Borderless fullscreen** games (including modern titles like Counter-Strike 2 that use the DXGI flip model) are handled normally with banner notifications. Banners are designed to never steal focus — they use non-activating window styles that do not trigger focus-loss events in the game.
 
+Windows often hides toast notifications while a fullscreen game is running, so in practice an exclusive fullscreen game may show no notification at all. To get the banner anyway, check **Show banner over exclusive fullscreen games** in the banner options. It is off by default because in a few exclusive fullscreen games (reported with some Unreal Engine 4 titles and Counter-Strike 2) a banner can make the game lose focus and minimize.
+
 When using banner notifications, you can customize their appearance and behavior:
 
 - **Only one banner** — When checked, only one banner is shown at a time. If multiple events occur, they queue rather than stacking.
